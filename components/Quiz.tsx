@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { QUIZ_QUESTIONS, MAIN_HERO_IMAGE, EXPERT_NAME } from '../constants';
-import { QuizAnswer } from '../types';
+import { QUIZ_QUESTIONS, MAIN_HERO_IMAGE, EXPERT_NAME } from '../constants.tsx';
+import { QuizAnswer } from '../types.ts';
 
 interface QuizProps {
   onComplete: (answers: QuizAnswer[]) => void;

@@ -1,7 +1,7 @@
 
 import React from 'react';
-import { MAIN_HERO_IMAGE, EXPERT_NAME, WHATSAPP_LINK } from '../constants';
-import { QuizAnswer } from '../types';
+import { MAIN_HERO_IMAGE, EXPERT_NAME, WHATSAPP_LINK } from '../constants.tsx';
+import { QuizAnswer } from '../types.ts';
 
 interface ResultPageProps {
   answers: QuizAnswer[];

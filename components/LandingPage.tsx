@@ -8,7 +8,7 @@ import {
   AUTHORITY_IMAGES, 
   GALLERY_IMAGES, 
   BACKSTAGE_IMAGES 
-} from '../constants';
+} from '../constants.tsx';
 import { 
   Check, 
   MessageCircle, 

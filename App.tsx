@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
-import { AppView, QuizAnswer } from './types';
-import IntroScreen from './components/IntroScreen';
-import Quiz from './components/Quiz';
-import ResultPage from './components/ResultPage';
-import LandingPage from './components/LandingPage';
-import { MAIN_HERO_IMAGE, EXPERT_NAME } from './constants';
+import { AppView, QuizAnswer } from './types.ts';
+import IntroScreen from './components/IntroScreen.tsx';
+import Quiz from './components/Quiz.tsx';
+import ResultPage from './components/ResultPage.tsx';
+import LandingPage from './components/LandingPage.tsx';
+import { MAIN_HERO_IMAGE, EXPERT_NAME } from './constants.tsx';
 
 const App: React.FC = () => {
   const [view, setView] = useState<AppView>(AppView.INTRO);
