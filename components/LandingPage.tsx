@@ -22,6 +22,28 @@ import {
   X
 } from 'lucide-react';
 
+const ProgressiveImage = ({ src, alt, className, priority = false }: { src: string, alt: string, className?: string, priority?: boolean }) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className={`relative overflow-hidden ${className} bg-pink-50/50`}>
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-cover transition-all duration-700 ease-out ${loaded ? 'opacity-100 scale-100 blur-0' : 'opacity-0 scale-105 blur-lg'}`}
+      />
+      {!loaded && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-pink-200 border-t-pink-500 rounded-full animate-spin"></div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const LandingPage: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -46,17 +68,18 @@ const LandingPage: React.FC = () => {
       {selectedImage && (
         <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 animate-fadeIn" onClick={() => setSelectedImage(null)}>
           <button className="absolute top-6 right-6 text-white"><X className="w-8 h-8" /></button>
-          <img src={selectedImage} className="max-w-full max-h-full object-contain rounded-lg shadow-2xl" />
+          <img src={selectedImage} className="max-w-full max-h-full object-contain rounded-lg shadow-2xl animate-scaleIn" />
         </div>
       )}
 
       {/* HERO SECTION */}
       <section className="relative min-h-[90vh] flex flex-col">
         <div className="absolute inset-0 z-0">
-          <img 
+          <ProgressiveImage 
             src={MAIN_HERO_IMAGE} 
             alt={EXPERT_NAME} 
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full"
+            priority={true}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#FDFBF9] via-[#FDFBF9]/40 to-transparent"></div>
         </div>
@@ -78,23 +101,23 @@ const LandingPage: React.FC = () => {
       </section>
 
       {/* QUEM SOU EU */}
-      <section className="px-6 py-20 bg-rose-950 text-white">
+      <section className="px-6 py-20 bg-rose-950 text-white overflow-hidden">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="relative">
-            <img 
+            <ProgressiveImage 
               src={AUTHORITY_IMAGES[0]} 
-              className="rounded-3xl shadow-2xl w-full aspect-[4/5] object-cover" 
-              alt="Autoridade" 
+              alt="Dra Lorrane - Autoridade" 
+              className="rounded-3xl shadow-2xl w-full aspect-[4/5]" 
             />
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-pink-500/20 backdrop-blur-xl rounded-full flex items-center justify-center p-4 border border-white/10">
+            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-pink-500/20 backdrop-blur-xl rounded-full flex items-center justify-center p-4 border border-white/10 animate-pulse">
               <span className="text-[10px] text-center font-bold tracking-tighter uppercase text-pink-100">Harmonização Facial de 🩷</span>
             </div>
           </div>
           
           <div className="space-y-6">
             <h2 className="text-4xl font-serif">Beleza que <br/>não grita, sussurra.</h2>
-            <p className="text-white/80 leading-relaxed text-lg">
-              Minha missão vai além de preencher rugas. Eu acredito que a harmonização deve ser uma ferramenta de autoestima, devolvendo ao seu rosto o frescor e a harmonia que o tempo ou a genética suavizaram.
+            <p className="text-white/80 leading-relaxed text-lg font-light">
+              Minha missão vai além de preencher rugas. Eu acredito que a harmonização deve ser uma ferramenta de autoestima, devolvendo ao seu rosto o frescor e a harmonia que o tempo suavizou.
             </p>
             <ul className="space-y-4">
               {[
@@ -110,8 +133,8 @@ const LandingPage: React.FC = () => {
               ))}
             </ul>
             <div className="pt-4">
-              <a href={INSTAGRAM_LINK} target="_blank" className="inline-flex items-center gap-2 text-pink-300 font-medium hover:text-pink-200 transition-all">
-                Acompanhe meu dia a dia <Instagram className="w-5 h-5" />
+              <a href={INSTAGRAM_LINK} target="_blank" className="inline-flex items-center gap-2 text-pink-300 font-medium hover:text-pink-200 transition-all group">
+                Acompanhe meu dia a dia <Instagram className="w-5 h-5 group-hover:rotate-12 transition-transform" />
               </a>
             </div>
           </div>
@@ -132,7 +155,7 @@ const LandingPage: React.FC = () => {
               className="relative aspect-square overflow-hidden rounded-2xl group cursor-pointer shadow-sm hover:shadow-xl transition-all"
               onClick={() => setSelectedImage(img)}
             >
-              <img src={img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Resultado" />
+              <ProgressiveImage src={img} alt={`Resultado ${i + 1}`} className="w-full h-full" />
               <div className="absolute inset-0 bg-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <Maximize2 className="text-white w-6 h-6" />
               </div>
@@ -153,7 +176,7 @@ const LandingPage: React.FC = () => {
         <div className="flex gap-4 overflow-x-auto px-6 pb-8 snap-x no-scrollbar">
           {BACKSTAGE_IMAGES.map((img, i) => (
             <div key={i} className="snap-center shrink-0 w-[280px] aspect-[3/4] rounded-2xl overflow-hidden shadow-lg border-4 border-white">
-              <img src={img} className="w-full h-full object-cover" alt="Bastidores" />
+              <ProgressiveImage src={img} alt={`Bastidores ${i + 1}`} className="w-full h-full" />
             </div>
           ))}
         </div>
@@ -178,7 +201,7 @@ const LandingPage: React.FC = () => {
                   {React.cloneElement(card.icon as React.ReactElement, { className: "w-8 h-8" })}
                 </div>
                 <h3 className="text-xl font-serif mb-3 tracking-wide">{card.title}</h3>
-                <p className="text-sm opacity-70 leading-relaxed">{card.desc}</p>
+                <p className="text-sm opacity-70 leading-relaxed font-light">{card.desc}</p>
               </div>
             ))}
           </div>
@@ -186,8 +209,9 @@ const LandingPage: React.FC = () => {
       </section>
 
       {/* CTA INTERMEDIARIO */}
-      <section className="px-6 py-16 bg-rose-950 text-white text-center">
-        <div className="max-w-md mx-auto space-y-6">
+      <section className="px-6 py-16 bg-rose-950 text-white text-center relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-pink-500/5 pointer-events-none"></div>
+        <div className="max-w-md mx-auto space-y-6 relative z-10">
           <p className="text-lg italic opacity-80">"Ainda tem dúvidas sobre qual procedimento é ideal para você?"</p>
           <CTAButton text="Quero saber mais" subtext="Fale diretamente comigo" variant="secondary" />
         </div>
@@ -210,7 +234,7 @@ const LandingPage: React.FC = () => {
                 </div>
                 <div className="bg-[#FDFBF9] p-8 rounded-3xl border border-pink-50 flex-1 shadow-sm group-hover:shadow-md transition-all">
                   <h4 className="text-xl font-bold text-rose-950 mb-2">{step.title}</h4>
-                  <p className="text-gray-600 text-sm">{step.desc}</p>
+                  <p className="text-gray-600 text-sm font-light">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -231,7 +255,7 @@ const LandingPage: React.FC = () => {
           <div className="max-w-sm mx-auto">
             <CTAButton text="Agendar minha consulta" subtext="Atendimento 100% exclusivo" variant="secondary" />
           </div>
-          <p className="text-pink-300/60 mt-6 text-sm flex items-center justify-center gap-2">
+          <p className="text-pink-300/60 mt-6 text-sm flex items-center justify-center gap-2 font-light tracking-wide">
             <ShieldCheck className="w-4 h-4" /> Procedimento seguro e natural
           </p>
         </div>
@@ -241,14 +265,14 @@ const LandingPage: React.FC = () => {
       <footer className="px-6 py-12 bg-white text-center border-t border-gray-100">
         <div className="max-w-4xl mx-auto space-y-6">
           <h3 className="signature text-4xl text-rose-950">{EXPERT_NAME}</h3>
-          <p className="text-gray-400 text-xs tracking-widest uppercase">Harmonização Facial • Espírito Santo • Brasil</p>
+          <p className="text-gray-400 text-[10px] tracking-[0.2em] uppercase">Harmonização Facial • Espírito Santo • Brasil</p>
           
           <div className="flex justify-center gap-6">
-            <a href={INSTAGRAM_LINK} target="_blank" className="text-rose-950 hover:text-pink-600 transition-all"><Instagram className="w-6 h-6" /></a>
-            <a href={WHATSAPP_LINK} target="_blank" className="text-rose-950 hover:text-pink-600 transition-all"><MessageCircle className="w-6 h-6" /></a>
+            <a href={INSTAGRAM_LINK} target="_blank" className="text-rose-950 hover:text-pink-600 transition-all transform hover:scale-110"><Instagram className="w-6 h-6" /></a>
+            <a href={WHATSAPP_LINK} target="_blank" className="text-rose-950 hover:text-pink-600 transition-all transform hover:scale-110"><MessageCircle className="w-6 h-6" /></a>
           </div>
 
-          <div className="pt-8 text-[10px] text-gray-300 uppercase tracking-widest space-y-2">
+          <div className="pt-8 text-[10px] text-gray-300 uppercase tracking-widest space-y-2 font-light">
             <p>© {new Date().getFullYear()} {EXPERT_NAME}. Todos os direitos reservados.</p>
             <p>CRO 123456</p>
           </div>

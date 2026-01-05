@@ -14,6 +14,8 @@
         font-family: 'Montserrat', sans-serif;
         background-color: #fdfdfd;
         color: #1a1a1a;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
       .font-serif {
         font-family: 'Italiana', serif;
@@ -27,6 +29,13 @@
       @keyframes float {
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-10px); }
+      }
+      @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .animate-scaleIn {
+        animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
       .glass {
         background: rgba(255, 255, 255, 0.8);
@@ -43,6 +52,10 @@
       .no-scrollbar {
         -ms-overflow-style: none;
         scrollbar-width: none;
+      }
+      /* Prevenção de Layout Shift em Imagens */
+      img {
+        content-visibility: auto;
       }
     </style>
   <script type="importmap">
